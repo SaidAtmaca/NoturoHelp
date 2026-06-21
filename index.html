@@ -42,6 +42,7 @@
       display: flex;
       align-items: center;
       gap: 16px;
+      position: relative;
     }
 
     .logo {
@@ -52,6 +53,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .logo svg { width: 30px; height: 30px; }
@@ -67,6 +69,33 @@
       color: rgba(255,255,255,0.75);
       font-size: 0.85rem;
       margin-top: 2px;
+    }
+
+    .lang-toggle {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      display: flex;
+      background: rgba(255,255,255,0.15);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      letter-spacing: 0.3px;
+    }
+
+    .lang-toggle button.active {
+      background: rgba(255,255,255,0.3);
+      color: #fff;
     }
 
     .container {
@@ -153,9 +182,15 @@
 
     a { color: var(--brand); text-decoration: none; }
     a:hover { text-decoration: underline; }
+
+    [data-lang] { display: none; }
+    .lang-en [data-lang="en"] { display: block; }
+    .lang-en [data-lang="en"].inline { display: inline; }
+    .lang-tr [data-lang="tr"] { display: block; }
+    .lang-tr [data-lang="tr"].inline { display: inline; }
   </style>
 </head>
-<body>
+<body class="lang-en">
   <header>
     <div class="logo">
       <svg viewBox="0 0 30 36" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -168,7 +203,12 @@
     </div>
     <div>
       <h1>Noturo</h1>
-      <p>Privacy Policy</p>
+      <p data-lang="en">Privacy Policy</p>
+      <p data-lang="tr">Gizlilik Politikası</p>
+    </div>
+    <div class="lang-toggle">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-tr" onclick="setLang('tr')">TR</button>
     </div>
   </header>
 
@@ -176,93 +216,151 @@
     <div>
       <span class="badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        100% Offline · No Data Collected
+        <span data-lang="en">100% Offline · No Data Collected</span>
+        <span data-lang="tr" class="inline">%100 Çevrimdışı · Veri Toplanmıyor</span>
       </span>
     </div>
-    <p class="updated">Last updated: June 2025</p>
+    <p class="updated">
+      <span data-lang="en">Last updated: June 2025</span>
+      <span data-lang="tr" class="inline">Son güncelleme: Haziran 2025</span>
+    </p>
 
+    <!-- No Data Collection -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         </div>
-        <h2>No Data Collection</h2>
+        <h2 data-lang="en">No Data Collection</h2>
+        <h2 data-lang="tr">Veri Toplanmıyor</h2>
       </div>
-      <p>Noturo does not collect, store, transmit, or share any personal data. All notes, tags, reminders, and settings are stored exclusively on your device.</p>
+      <p data-lang="en">Noturo does not collect, store, transmit, or share any personal data. All notes, tags, reminders, and settings are stored exclusively on your device.</p>
+      <p data-lang="tr">Noturo hiçbir kişisel veri toplamaz, aktarmaz veya paylaşmaz. Tüm notlar, etiketler, hatırlatıcılar ve ayarlar yalnızca cihazınızda saklanır.</p>
     </div>
 
+    <!-- No Internet -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
         </div>
-        <h2>No Internet Connection Required</h2>
+        <h2 data-lang="en">No Internet Connection Required</h2>
+        <h2 data-lang="tr">İnternet Bağlantısı Gerekmez</h2>
       </div>
-      <p>Noturo operates 100% offline. The app does not require or use an internet connection at any point. No data is ever sent to external servers, analytics platforms, or third parties.</p>
+      <p data-lang="en">Noturo operates 100% offline. The app does not require or use an internet connection at any point. No data is ever sent to external servers, analytics platforms, or third parties.</p>
+      <p data-lang="tr">Noturo %100 çevrimdışı çalışır. Uygulama hiçbir zaman internet bağlantısı gerektirmez veya kullanmaz. Harici sunuculara, analitik platformlarına ya da üçüncü taraflara herhangi bir veri gönderilmez.</p>
     </div>
 
+    <!-- Local Storage -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
         </div>
-        <h2>Local Storage Only</h2>
+        <h2 data-lang="en">Local Storage Only</h2>
+        <h2 data-lang="tr">Yalnızca Yerel Depolama</h2>
       </div>
-      <p>Your notes are stored in a local SQLite database on your device, protected by Android's application sandbox. This data is only accessible to the Noturo app and never leaves your device.</p>
+      <p data-lang="en">Your notes are stored in a local SQLite database on your device, protected by Android's application sandbox. This data is only accessible to the Noturo app and never leaves your device.</p>
+      <p data-lang="tr">Notlarınız, Android'in uygulama korumalı alanı tarafından güvence altına alınan cihazınızdaki yerel bir SQLite veritabanında saklanır. Bu verilere yalnızca Noturo uygulaması erişebilir ve veriler cihazınızdan hiçbir zaman çıkmaz.</p>
     </div>
 
+    <!-- App Lock -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-        <h2>App Lock &amp; Security</h2>
+        <h2 data-lang="en">App Lock &amp; Security</h2>
+        <h2 data-lang="tr">Uygulama Kilidi &amp; Güvenlik</h2>
       </div>
-      <p>If you enable App Lock, your PIN is stored as a SHA-256 hash in Android's Keystore-backed encrypted storage. Biometric data is processed entirely by the device operating system and is never accessible to the app.</p>
+      <p data-lang="en">If you enable App Lock, your PIN is stored as a SHA-256 hash in Android's Keystore-backed encrypted storage. Biometric data is processed entirely by the device operating system and is never accessible to the app.</p>
+      <p data-lang="tr">Uygulama Kilidi etkinleştirilirse PIN'iniz, Android'in Keystore destekli şifrelenmiş deposunda SHA-256 hash olarak saklanır. Biyometrik veriler tamamen cihaz işletim sistemi tarafından işlenir ve uygulamaya hiçbir zaman erişilemez.</p>
     </div>
 
+    <!-- Permissions -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </div>
-        <h2>Permissions</h2>
+        <h2 data-lang="en">Permissions</h2>
+        <h2 data-lang="tr">İzinler</h2>
       </div>
-      <ul>
-        <li><strong>Camera &amp; Photos</strong> — only used when you insert an image into a note.</li>
-        <li><strong>Notifications</strong> — only used to deliver reminders you set yourself.</li>
-        <li><strong>Biometrics</strong> — only used for App Lock when you enable it.</li>
-        <li><strong>Exact Alarm</strong> — only used to fire your reminders at the exact time you chose.</li>
-      </ul>
-      <p style="margin-top:10px;">No permission is used to collect or transmit data.</p>
+      <div data-lang="en">
+        <ul>
+          <li><strong>Camera &amp; Photos</strong> — only used when you insert an image into a note.</li>
+          <li><strong>Notifications</strong> — only used to deliver reminders you set yourself.</li>
+          <li><strong>Biometrics</strong> — only used for App Lock when you enable it.</li>
+          <li><strong>Exact Alarm</strong> — only used to fire your reminders at the exact time you chose.</li>
+        </ul>
+        <p style="margin-top:10px;">No permission is used to collect or transmit data.</p>
+      </div>
+      <div data-lang="tr">
+        <ul>
+          <li><strong>Kamera &amp; Fotoğraflar</strong> — yalnızca nota resim eklerken kullanılır.</li>
+          <li><strong>Bildirimler</strong> — yalnızca kendinizin belirlediği hatırlatıcıları iletmek için kullanılır.</li>
+          <li><strong>Biyometri</strong> — yalnızca etkinleştirdiğinizde Uygulama Kilidi için kullanılır.</li>
+          <li><strong>Kesin Alarm</strong> — yalnızca hatırlatıcılarınızı tam seçtiğiniz saatte tetiklemek için kullanılır.</li>
+        </ul>
+        <p style="margin-top:10px;">Hiçbir izin veri toplamak veya iletmek amacıyla kullanılmaz.</p>
+      </div>
     </div>
 
+    <!-- Exports -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
-        <h2>Exports</h2>
+        <h2 data-lang="en">Exports</h2>
+        <h2 data-lang="tr">Dışa Aktarma</h2>
       </div>
-      <p>When you export notes (PDF, TXT, JSON), files are created locally on your device and shared via the standard Android share sheet. Noturo has no involvement in how you choose to share these files.</p>
+      <p data-lang="en">When you export notes (PDF, TXT, JSON), files are created locally on your device and shared via the standard Android share sheet. Noturo has no involvement in how you choose to share these files.</p>
+      <p data-lang="tr">Notları dışa aktardığınızda (PDF, TXT, JSON) dosyalar cihazınızda yerel olarak oluşturulur ve standart Android paylaşım sayfası aracılığıyla paylaşılır. Noturo, bu dosyaları nasıl paylaşmayı seçtiğinize karışmaz.</p>
     </div>
 
+    <!-- Contact -->
     <div class="card">
       <div class="card-header">
         <div class="icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         </div>
-        <h2>Contact</h2>
+        <h2 data-lang="en">Contact</h2>
+        <h2 data-lang="tr">İletişim</h2>
       </div>
-      <p>If you have any questions about this privacy policy, please contact us at:<br/>
+      <p data-lang="en">If you have any questions about this privacy policy, please contact us at:<br/>
+        <a href="mailto:saidatmacaaa98@gmail.com">saidatmacaaa98@gmail.com</a>
+      </p>
+      <p data-lang="tr">Bu gizlilik politikasına ilişkin sorularınız için lütfen bizimle iletişime geçin:<br/>
         <a href="mailto:saidatmacaaa98@gmail.com">saidatmacaaa98@gmail.com</a>
       </p>
     </div>
 
     <footer>
-      <p>© 2025 Noturo. All rights reserved.</p>
-      <p style="margin-top:6px;">This app is 100% offline. No data is ever collected or shared.</p>
+      <p>© 2025 Noturo.</p>
+      <p style="margin-top:6px;">
+        <span data-lang="en">This app is 100% offline. No data is ever collected or shared.</span>
+        <span data-lang="tr" class="inline">Bu uygulama %100 çevrimdışıdır. Hiçbir veri toplanmaz veya paylaşılmaz.</span>
+      </p>
     </footer>
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.body.className = 'lang-' + lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+      try { localStorage.setItem('noturo_pp_lang', lang); } catch(e) {}
+    }
+
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('noturo_pp_lang'); } catch(e) {}
+      var lang = saved || (navigator.language || navigator.userLanguage || 'en').startsWith('tr') ? 'tr' : 'en';
+      if (saved) lang = saved;
+      setLang(lang);
+    })();
+  </script>
 </body>
 </html>
